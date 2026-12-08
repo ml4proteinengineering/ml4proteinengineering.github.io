@@ -198,24 +198,42 @@ h2 { font-size: clamp(2rem, 3.5vw, 3.05rem); font-weight: 620; line-height: 1.04
 .recording time { color: var(--muted); font-size: .875rem; text-align: right; }
 .recording-paper { padding-inline: 1.25rem .4rem; white-space: nowrap; }
 .recording-more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.recording-more summary {
+.recording-more summary,
+.past-hosts summary {
   width: fit-content;
-  padding: .9rem .4rem;
   color: var(--accent-dark);
   font-size: .9rem;
   font-weight: 680;
   cursor: pointer;
 }
-.recording-more summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.recording-more summary { padding: .9rem .4rem; }
+.recording-more summary:hover,
+.past-hosts summary:hover { text-decoration: underline; text-underline-offset: .22em; }
 
 .join { background: var(--tint); }
-.join-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem 3rem; }
+.join-inner, .host-roster { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; }
+.join-inner { align-items: center; }
 .join-description { max-width: 24rem; margin-top: .85rem; color: var(--muted); line-height: 1.6; }
 .join-list { border-block: 1px solid var(--line); }
 .join-list > div { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; padding-block: 1rem; }
 .join-list > div + div { border-top: 1px solid var(--line); }
 .join-list dt { font-weight: 650; }
 .join-list dd { color: var(--muted); font-size: .875rem; }
+.host-roster { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.host-roster h3 { font-size: 1.25rem; font-weight: 620; letter-spacing: -.035em; }
+.host-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem 1.4rem;
+  padding: 0;
+  line-height: 1.45;
+  list-style: none;
+}
+.current-hosts { font-weight: 650; }
+.current-hosts .text-link { font: inherit; }
+.past-hosts { margin-top: 1.15rem; border-top: 1px solid var(--line); }
+.past-hosts summary { padding-block: .8rem; }
+.past-hosts .host-list { margin-top: .25rem; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 4.4rem; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .875rem; }
 
@@ -230,7 +248,8 @@ h2 { font-size: clamp(2rem, 3.5vw, 3.05rem); font-weight: 620; line-height: 1.04
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .site-nav .nav-about, .nav-talks-full { display: none; }
   .nav-talks-short { display: inline; }
-  .join-inner { grid-template-columns: 1fr; }
+  .join-inner, .host-roster { grid-template-columns: 1fr; }
+  .host-roster { row-gap: .9rem; }
   .hero { min-height: 0; padding-block: 3.15rem 2rem; }
   .hero-copy { max-width: none; }
   h1 { font-size: clamp(2.45rem, 10.4vw, 3.85rem); }
